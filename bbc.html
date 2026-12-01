@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГлобалТранс — пассажиры и грузы по всему миру</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0f1c;
+      --bg-soft: #111827;
+      --surface: #ffffff;
+      --surface-alt: #f6f9ff;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --accent: #38bdf8;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --tg: #229ED9;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --shadow-sm: 0 4px 12px rgba(15,23,42,0.06);
+      --shadow-md: 0 12px 32px -8px rgba(15,23,42,0.12);
+      --shadow-lg: 0 28px 60px -16px rgba(15,23,42,0.22);
+      --gradient: linear-gradient(135deg,#3b82f6 0%,#38bdf8 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(10,15,28,0.7);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 0;
+      transition: background 0.3s ease;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--gradient);
+      display: grid; place-items: center;
+      color: #fff; font-size: 1.1rem;
+      box-shadow: 0 8px 20px -6px rgba(59,130,246,0.6);
+    }
+    .logo span { background: linear-gradient(90deg,#fff,#bae6fd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+    nav ul { display: flex; align-items: center; gap: 32px; list-style: none; flex-wrap: wrap; }
+    nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; font-size: 0.97rem; transition: color .3s ease; position: relative; padding: 5px 0; }
+    nav a:not(.btn-tg)::after {
+      content: ''; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 2px; background: var(--accent); transition: width .3s ease; border-radius: 2px;
+    }
+    nav a:not(.btn-tg):hover::after { width: 100%; }
+    nav a:hover { color: #fff; }
+
+    .btn-tg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--tg); color: #fff !important;
+      padding: 10px 22px; border-radius: 40px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+      box-shadow: 0 8px 20px -8px rgba(34,158,217,0.7);
+    }
+    .btn-tg:hover { background: #1b86ba; transform: translateY(-2px); box-shadow: 0 14px 26px -10px rgba(34,158,217,0.85); }
+    .btn-tg i { font-size: 1.05rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--primary); color: #fff; padding: 14px 30px;
+      border-radius: 40px; font-weight: 700; font-size: 1rem; font-family: inherit;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+      box-shadow: 0 14px 30px -10px rgba(59,130,246,0.55);
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(59,130,246,0.7); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); box-shadow: none;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      background: 
+        radial-gradient(1000px 500px at 85% 20%, rgba(56,189,248,0.15), transparent 60%),
+        radial-gradient(800px 400px at 10% 80%, rgba(59,130,246,0.12), transparent 60%),
+        linear-gradient(165deg, #0a0f1c 0%, #0f172a 40%, #0a1428 100%);
+      color: #fff;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 0 0;
+    }
+
+    /* Объёмный автобус на фоне - сдвинут вправо */
+    .hero-bus-bg {
+      position: absolute;
+      right: -12%; /* Сдвиг вправо */
+      bottom: -5%;
+      width: 85%;
+      max-width: 1400px;
+      height: auto;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.7));
+      mask-image: linear-gradient(to left, #000 35%, transparent 85%);
+      -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 85%);
+      transition: transform 0.5s ease-out;
+    }
+
+    /* Тонкая сетка */
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding-bottom: 120px;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 800; line-height: 1.02; letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+    .hero-text h1 .grad {
+      background: linear-gradient(90deg,#38bdf8,#818cf8);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-text p {
+      font-size: 1.2rem; color: #94a3b8; max-width: 560px; margin-bottom: 40px;
+    }
+    .hero-badges { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 18px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; color: #cfe0f5;
+      backdrop-filter: blur(8px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .badge:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
+    .badge i { color: var(--accent); }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+    /* Плашка */
+    .hero-note {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 48px;
+      padding: 12px 20px;
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.2);
+      border-radius: 40px;
+      font-size: 0.88rem; font-weight: 600; color: #bae6fd;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .hero-note:hover { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.3); }
+    .hero-note i { color: var(--accent); }
+
+    /* ============ SECTIONS ============ */
+    section { padding: 100px 0; position: relative; }
+    .section-head { max-width: 720px; margin-bottom: 60px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--primary); border-radius: 2px; }
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; color: var(--text);
+    }
+    .section-sub { color: var(--text-muted); font-size: 1.1rem; margin-top: 16px; max-width: 600px; }
+
+    /* ============ SERVICES ============ */
+    #services {
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    #services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23c7d9f2' stroke-width='1' stroke-opacity='0.3'%3E%3Cpath d='M0 60 Q60 20 120 60 T240 60'/%3E%3Cpath d='M0 180 Q60 140 120 180 T240 180'/%3E%3Cpath d='M60 0 Q20 60 60 120 T60 240'/%3E%3Cpath d='M180 0 Q140 60 180 120 T180 240'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 240px 240px;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #services .container { position: relative; z-index: 1; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .service-card {
+      position: relative; background: var(--surface); border-radius: var(--radius-lg);
+      padding: 36px 30px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow .4s ease, border-color .4s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
+      background: var(--gradient); opacity: 0; transition: opacity .3s ease;
+    }
+    .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: linear-gradient(145deg,#eff6ff,#dbeafe);
+      color: var(--primary); display: grid; place-items: center;
+      font-size: 1.7rem; margin-bottom: 24px;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+    .service-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .service-card p { color: var(--text-muted); font-size: 0.97rem; flex-grow: 1; }
+    .service-card .btn-tg { margin-top: 24px; align-self: flex-start; background: #f1f5f9; color: var(--primary) !important; box-shadow: none; border: 1px solid #e2e8f0; font-size: 0.9rem; padding: 10px 20px; }
+    .service-card .btn-tg:hover { background: var(--tg); color: #fff !important; border-color: var(--tg); }
+
+    /* ============ PARTNERS ============ */
+    .partners { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .partner-logos { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+    .partner-item {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #fff; border: 1px solid var(--border);
+      padding: 18px 28px; border-radius: 20px;
+      font-weight: 700; color: #0f172a; font-size: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .partner-item i { color: var(--primary); font-size: 1.5rem; transition: transform 0.3s ease; }
+    .partner-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: #bfdbfe; }
+    .partner-item:hover i { transform: scale(1.15); }
+
+    /* ============ STATS ============ */
+    .stats {
+      position: relative; color: #fff; overflow: hidden;
+      background:
+        radial-gradient(900px 400px at 85% 0%, rgba(56,189,248,0.15), transparent 60%),
+        linear-gradient(150deg,#0a0f1c,#0f1b33);
+    }
+    .stats::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1.5'%3E%3Cpath d='M20 160 L100 20 L180 160 Z'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Cpath d='M0 100 H200 M100 0 V200'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      pointer-events: none;
+    }
+    .stats .container { position: relative; z-index: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 28px; }
+    .stat-item {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px; padding: 36px 24px; text-align: center;
+      backdrop-filter: blur(8px);
+      transition: transform .3s ease, background .3s ease, border-color .3s ease;
+    }
+    .stat-item:hover { transform: translateY(-6px); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+    .stat-number {
+      font-size: 2.8rem; font-weight: 800; letter-spacing: -1px;
+      background: linear-gradient(90deg,#7dd3fc,#a5b4fc);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+    .stat-label { font-size: 0.97rem; color: #94a3b8; margin-top: 10px; }
+    .stats .section-title { color: #fff; }
+    .stats .section-sub { color: #94a3b8; }
+
+    /* ============ REVIEWS ============ */
+    .reviews-section { background: #f8fafc; }
+    .reviews-toolbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      background: #fff; border: 1px solid var(--border); border-radius: 24px;
+      padding: 20px 28px; margin-bottom: 40px; box-shadow: var(--shadow-sm);
+    }
+    .reviews-count { font-weight: 700; color: var(--text); }
+    .reviews-count span { color: var(--primary); }
+    .avg-rating { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #f59e0b; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 24px; }
+    .review-card {
+      background: #fff; border-radius: 24px; padding: 28px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: #bfdbfe; }
+    .review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .review-avatar {
+      width: 50px; height: 50px; border-radius: 16px;
+      background: var(--gradient); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 10px 20px -8px rgba(59,130,246,0.6); flex-shrink: 0;
+    }
+    .review-author-info { flex-grow: 1; min-width: 0; }
+    .review-author { font-weight: 800; color: var(--text); line-height: 1.25; font-size: 1rem; }
+    .review-city { font-size: 0.83rem; color: var(--text-muted); }
+    .review-date { font-size: 0.78rem; color: #94a3b8; white-space: nowrap; }
+    .review-stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .review-stars .far { color: #e2e8f0; }
+    .review-service-badge {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3px;
+      background: #eff6ff; color: var(--primary);
+      padding: 4px 14px; border-radius: 30px; margin-bottom: 14px;
+    }
+    .review-text { color: #475569; font-size: 0.95rem; flex-grow: 1; }
+
+    .reviews-more-wrap { text-align: center; margin-top: 48px; }
+
+    /* ============ ADD REVIEW ============ */
+    .add-review-block {
+      background: #fff; border-radius: var(--radius-lg); padding: 48px;
+      margin-top: 60px; border: 1px solid var(--border); box-shadow: var(--shadow-md);
+      max-width: 800px; margin-left: auto; margin-right: auto;
+    }
+    .add-review-block h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .add-review-block .form-hint { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 32px; }
+    .form-row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .form-row .form-group { flex: 1 1 220px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; color: #334155; margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 16px 22px;
+      border: 1.5px solid #e2e8f0; border-radius: 16px;
+      font-size: 0.98rem; font-family: inherit; color: var(--text);
+      background: #f8fafc; transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+    .form-group textarea { border-radius: 20px; resize: vertical; min-height: 130px; }
+    .form-group select { cursor: pointer; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--primary); background: #fff;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+    }
+    .form-success {
+      display: none; background: #ecfdf5; color: #047857;
+      border: 1px solid #a7f3d0; padding: 16px 22px; border-radius: 16px;
+      margin-bottom: 24px; font-weight: 600;
+    }
+    .form-success.show { display: block; animation: slideDown 0.4s ease; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--bg); color: #94a3b8; padding: 70px 0 32px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120' viewBox='0 0 300 120'%3E%3Cg fill='none' stroke='%233b82f6' stroke-opacity='0.06' stroke-width='2' stroke-dasharray='8 10'%3E%3Cpath d='M0 60 Q75 20 150 60 T300 60'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 300px 120px;
+      pointer-events: none;
+    }
+    footer .container { position: relative; z-index: 1; }
+    .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px; }
+    .footer-brand .logo { margin-bottom: 20px; }
+    .footer-brand p { font-size: 0.96rem; max-width: 320px; color: #94a3b8; }
+    .footer-col h4 { color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; }
+    .footer-col p { margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-size: 0.96rem; }
+    .footer-col i { color: var(--accent); width: 20px; }
+    .footer-col a { color: #cbd5e1; text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .copyright {
+      text-align: center; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 30px; margin-top: 50px; font-size: 0.88rem; color: #64748b;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1024px) {
+      .hero-bus-bg {
+        width: 100%;
+        right: -20%;
+        opacity: 0.5;
+      }
+    }
+    @media (max-width: 960px) {
+      .hero { min-height: auto; padding: 80px 0 100px; }
+      .hero-content { max-width: 100%; text-align: center; padding-bottom: 0; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .hero-badges, .hero-buttons { justify-content: center; }
+      .hero-note { margin-left: auto; margin-right: auto; }
+      .hero-bus-bg {
+        width: 120%;
+        right: -30%;
+        opacity: 0.3;
+        bottom: -10%;
+      }
+      .footer-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .footer-brand p { margin: 0 auto; }
+      .footer-col p { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 70px 0; }
+      .hero { padding: 60px 0 80px; }
+      nav ul { gap: 16px; justify-content: center; }
+      .header-inner { justify-content: center; text-align: center; }
+      .add-review-block { padding: 32px; }
+      .hero-bus-bg { opacity: 0.2; }
+    }
+
+    /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ (SCROLL REVEAL) ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark"><i class="fas fa-globe"></i></div>
+        <span>ГлобалТранс</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#partners">Партнёры</a></li>
+          <li><a href="#stats">О нас</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li>
+            <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
+              <i class="fab fa-telegram-plane"></i> Менеджер
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO с объёмным автобусом -->
+  <section class="hero">
+
+    <!-- Фото современного двухэтажного автобуса на фоне -->
+    <img 
+      class="hero-bus-bg" 
+      src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=2000&q=80" 
+      alt="Современный двухэтажный автобус" 
+      loading="eager" 
+      referrerpolicy="no-referrer"
+    >
+
+    <div class="container hero-content">
+      <div class="hero-text reveal">
+        <div class="hero-badges">
+          <span class="badge"><i class="fas fa-check-circle"></i> 150+ стран</span>
+          <span class="badge"><i class="fas fa-star"></i> 4.8 / 5 — 80+ отзывов</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> Страхование грузов</span>
+        </div>
+        <h1 class="reveal reveal-delay-1">Пассажиры и грузы <br><span class="grad">по всему миру</span></h1>
+        <p class="reveal reveal-delay-2">Международные пассажирские перевозки и доставка грузов в любую точку планеты. Работаем с ведущими почтовыми операторами мира.</p>
+        <div class="hero-buttons reveal reveal-delay-3">
+          <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg" style="padding:16px 32px; font-size:1.05rem; border-radius:50px;">
+            <i class="fab fa-telegram-plane"></i> Написать менеджеру
+          </a>
+          <a href="#services" class="btn btn-ghost" style="padding:16px 32px; font-size:1.05rem; border-radius:50px;">Услуги</a>
+        </div>
+        <div class="hero-note reveal reveal-delay-3">
+          <i class="fas fa-bus"></i> Новые двухэтажные автобусы для дальних рейсов
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Услуги</span>
+        <h2 class="section-title">Перевозки, которым доверяют</h2>
+        <p class="section-sub">Пассажирские и грузовые перевозки по всему миру — от VIP-трансферов до международной логистики.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-user-friends"></i></div>
+          <h3>Пассажирские перевозки</h3>
+          <p>Междугородные и международные рейсы на комфортабельных двухэтажных автобусах и микроавтобусах. Индивидуальные и групповые поездки.</p>
+          <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
+            <i class="fab fa-telegram-plane"></i> Обсудить поездку
+          </a>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fas fa-box"></i></div>
+          <h3>Доставка грузов</h3>
+          <p>Экспресс-доставка посылок, сборных грузов и негабаритных отправлений. Авиа, авто и мультимодальные перевозки.</p>
+          <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
+            <i class="fab fa-telegram-plane"></i> Рассчитать доставку
+          </a>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Логистика и трекинг</h3>
+          <p>Отслеживание на каждом этапе, страхование грузов, таможенное оформление и складские услуги.</p>
+          <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
+            <i class="fab fa-telegram-plane"></i> Задать вопрос
+          </a>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon"><i class="fas fa-mail-bulk"></i></div>
+          <h3>Почтовые отправления</h3>
+          <p>Совместные проекты с мировыми почтовыми компаниями: письма, бандероли, международные EMS-отправления.</p>
+          <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
+            <i class="fab fa-telegram-plane"></i> Связаться
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" class="partners">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Партнёры</span>
+        <h2 class="section-title">Сотрудничество с почтовыми компаниями мира</h2>
+        <p class="section-sub">Партнёрство с ведущими почтовыми операторами позволяет предлагать выгодные тарифы и быстрое прохождение отправлений через национальные почтовые сети.</p>
+      </div>
+      <div class="partner-logos reveal">
+        <div class="partner-item"><i class="fas fa-envelope"></i> DHL Express</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> FedEx</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> UPS</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> China Post</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> Deutsche Post</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> La Poste</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> Japan Post</div>
+        <div class="partner-item"><i class="fas fa-envelope"></i> Royal Mail</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="stats">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="color:#7dd3fc;">О нас</span>
+        <h2 class="section-title">Нам доверяют</h2>
+        <p class="section-sub">Цифры, которые говорят о качестве наших международных перевозок.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">стран присутствия</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number">2.5 млн</div>
+          <div class="stat-label">пассажиров в год</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">доставок в срок</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number">25</div>
+          <div class="stat-label">почтовых партнёров</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2 class="section-title">Что говорят клиенты</h2>
+        <p class="section-sub">Реальные истории пассажиров и отправителей грузов со всего мира — международные перевозки и доставка.</p>
+      </div>
+
+      <div class="reviews-toolbar reveal">
+        <div class="reviews-count">Всего отзывов: <span id="totalReviews">80</span></div>
+        <div class="avg-rating"><i class="fas fa-star"></i> Средняя оценка: 4.8 / 5</div>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <div class="reviews-more-wrap reveal">
+        <button class="btn btn-ghost" id="showMoreBtn" style="color:var(--primary); border-color:var(--primary);">Показать ещё отзывы</button>
+      </div>
+
+      <!-- ADD REVIEW -->
+      <div class="add-review-block reveal">
+        <h3><i class="fas fa-pen-alt" style="color:var(--primary); margin-right:8px;"></i> Оставить отзыв</h3>
+        <p class="form-hint">Поделитесь впечатлениями о сотрудничестве с «ГлобалТранс». Ваш отзыв появится сразу после отправки.</p>
+
+        <div class="form-success" id="reviewSuccess">Спасибо! Ваш отзыв успешно добавлен.</div>
+
+        <form id="reviewForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rvName">Ваше имя *</label>
+              <input type="text" id="rvName" placeholder="Например: Анна" required maxlength="40">
+            </div>
+            <div class="form-group">
+              <label for="rvCity">Город / страна</label>
+              <input type="text" id="rvCity" placeholder="Например: Москва, Россия" maxlength="40">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rvRating">Оценка *</label>
+              <select id="rvRating" required>
+                <option value="5" selected>★★★★★ — Отлично</option>
+                <option value="4">★★★★☆ — Хорошо</option>
+                <option value="3">★★★☆☆ — Нормально</option>
+                <option value="2">★★☆☆☆ — Плохо</option>
+                <option value="1">★☆☆☆☆ — Ужасно</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rvService">Услуга</label>
+              <select id="rvService">
+                <option>Пассажирские перевозки</option>
+                <option>Доставка грузов</option>
+                <option>Логистика и трекинг</option>
+                <option>Почтовые отправления</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rvText">Ваш отзыв *</label>
+            <textarea id="rvText" placeholder="Расскажите, как всё прошло..." required maxlength="500"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%; padding:18px; font-size:1.05rem;">
+            <i class="fas fa-paper-plane"></i> Отправить отзыв
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand reveal">
+          <a href="#" class="logo">
+            <div class="logo-mark"><i class="fas fa-globe"></i></div>
+            <span>ГлобалТранс</span>
+          </a>
+          <p>Международные пассажирские перевозки и доставка грузов в любую точку мира.</p>
+        </div>
+        <div class="footer-col reveal reveal-delay-1">
+          <h4>Контакты</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Транспортная, 12</p>
+          <p><i class="fas fa-phone-alt"></i> +7 (800) 555-35-35</p>
+          <p><i class="fas fa-envelope"></i> info@globaltrans.world</p>
+        </div>
+        <div class="footer-col reveal reveal-delay-2">
+          <h4>Связаться</h4>
+          <p><i class="fab fa-telegram-plane"></i> <a href="https://t.me/alex_777_o" target="_blank" rel="noopener">@alex_777_o (менеджер)</a></p>
+          <p><i class="fab fa-whatsapp"></i> WhatsApp</p>
+          <p><i class="fas fa-clock"></i> Круглосуточно 24/7</p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 ГлобалТранс — международные пассажирские и грузовые перевозки. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ================== 80 ОТЗЫВОВ ==================
+    const allReviews = [
+      { name: 'Анна', city: 'Москва', rating: 5, date: '2025-11-28', service: 'Пассажирские перевозки', text: 'Организовали групповую поездку в Европу: Москва — Варшава — Берлин — Париж на двухэтажном автобусе. Всё прошло идеально, комфорт на высшем уровне, водитель профи. Международные перевозки — супер!' },
+      { name: 'Дмитрий', city: 'Санкт-Петербург', rating: 5, date: '2025-11-26', service: 'Доставка грузов', text: 'Отправлял оборудование из России в Китай. Груз дошёл за 6 дней, всё в целости. Международная доставка работает отлаженно, отслеживание по GPS — супер.' },
+      { name: 'Елена', city: 'Казань', rating: 4, date: '2025-11-24', service: 'Почтовые отправления', text: 'Через партнёрство с Deutsche Post отправила документы в Германию. Немного задержалась таможня, но компания помогла ускорить. Международные почтовые отправления — их конёк.' },
+      { name: 'Игорь', city: 'Новосибирск', rating: 5, date: '2025-11-22', service: 'Доставка грузов', text: 'Сборный груз из Москвы во Владивосток, далее морем в Японию. Всё упаковано надёжно, привезли раньше срока. Доставка по всему миру — реально!' },
+      { name: 'Мария', city: 'Екатеринбург', rating: 5, date: '2025-11-20', service: 'Пассажирские перевозки', text: 'Ездили семьёй на экскурсию в Казахстан (Астана) на комфортабельном автобусе. Салон чистый, с кондиционером. Водитель профессионал, границу прошли быстро. Спасибо за комфортную международную поездку!' },
+      { name: 'Алексей', city: 'Краснодар', rating: 4, date: '2025-11-18', service: 'Логистика и трекинг', text: 'Пользовался трекингом для партии товара из Турции в Россию. Удобно, что всё видно онлайн. Хотелось бы больше деталей по таможне, но в целом международная логистика на уровне.' },
+      { name: 'Ольга', city: 'Нижний Новгород', rating: 5, date: '2025-11-16', service: 'Почтовые отправления', text: 'Отправила посылку в США через партнёра компании (USPS). Дошло за 9 дней, упаковка надёжная. Международные отправления работают отлично, спасибо!' },
+      { name: 'Сергей', city: 'Самара', rating: 5, date: '2025-11-14', service: 'Доставка грузов', text: 'Перевозил мебель из Италии в Самару. Всё доставили в срок, без повреждений. Отдельное спасибо менеджеру за помощь с документами для международной перевозки.' },
+      { name: 'Татьяна', city: 'Ростов-на-Дону', rating: 5, date: '2025-11-12', service: 'Пассажирские перевозки', text: 'Организовали корпоративную поездку в Грузию (Тбилиси) на 40 человек. Всё чётко, без накладок. Автобусы новые, водители опытные. Международные пассажирские перевозки — рекомендую!' },
+      { name: 'Владимир', city: 'Уфа', rating: 4, date: '2025-11-10', service: 'Логистика и трекинг', text: 'Заказывал страхование груза и складские услуги для поставки из ОАЭ. Всё сделали быстро, но пришлось пару раз напомнить о себе. Результат хороший, буду обращаться.' },
+      { name: 'Наталья', city: 'Пермь', rating: 5, date: '2025-11-08', service: 'Доставка грузов', text: 'Экспресс-доставка документов в Лондон за 2 дня! Не ожидала такой скорости. Международная курьерская доставка — на высоте.' },
+      { name: 'Павел', city: 'Воронеж', rating: 3, date: '2025-11-06', service: 'Почтовые отправления', text: 'Отправление в Канаду дошло, но была задержка на 3 дня из-за сортировки. Поддержка извинилась и дала скидку. Ценю, что компания работает над качеством международных почтовых услуг.' },
+      { name: 'Юлия', city: 'Волгоград', rating: 5, date: '2025-11-04', service: 'Пассажирские перевозки', text: 'Индивидуальная поездка в Сочи, а затем в Абхазию. Водитель встретил в аэропорту, помог с багажом. Комфортно и безопасно. Международные рейсы — супер!' },
+      { name: 'Андрей', city: 'Красноярск', rating: 5, date: '2025-11-02', service: 'Доставка грузов', text: 'Негабаритный груз доставили из Красноярска в Якутск, далее в Китай. Были сложности с дорогой, но компания справилась. Отслеживание по GPS — отлично.' },
+      { name: 'Светлана', city: 'Тюмень', rating: 4, date: '2025-10-30', service: 'Логистика и трекинг', text: 'Таможенное оформление груза из Европы прошло гладко. Немного смутила цена, но качество оправдывает. Для международных перевозок рекомендую.' },
+      { name: 'Максим', city: 'Иркутск', rating: 5, date: '2025-10-28', service: 'Пассажирские перевозки', text: 'Междугородный рейс Иркутск — Улан-Батор (Монголия). Автобус вовремя, места удобные, границу прошли без проблем. Всё понравилось.' },
+      { name: 'Екатерина', city: 'Хабаровск', rating: 5, date: '2025-10-26', service: 'Почтовые отправления', text: 'Отправляла бандероль в Японию через Japan Post. Всё пришло быстро и в целости. Сотрудничество компании с мировыми почтовиками реально работает.' },
+      { name: 'Роман', city: 'Владивосток', rating: 5, date: '2025-10-24', service: 'Доставка грузов', text: 'Контейнер из Китая до Москвы. Доставили за 14 дней, что очень быстро. Менеджер держал в курсе на каждом этапе. Международная логистика на 5!' },
+      { name: 'Алина', city: 'Сочи', rating: 4, date: '2025-10-22', service: 'Пассажирские перевозки', text: 'Трансфер из аэропорта Сочи в отель, а затем поездка в Абхазию. Машина пришла вовремя, водитель вежливый. Немного дороговато, но за комфорт готовы платить.' },
+      { name: 'Денис', city: 'Калининград', rating: 5, date: '2025-10-20', service: 'Доставка грузов', text: 'Отправлял велосипед в Германию. Упаковали отлично, приехал без царапин. Международная доставка — на высшем уровне!' },
+      { name: 'Полина', city: 'Челябинск', rating: 5, date: '2025-10-18', service: 'Логистика и трекинг', text: 'Заказывала комплексную логистику для интернет-магазина: поставки из Китая и Европы. Всё работает как часы: забор, сортировка, доставка. Очень довольна.' },
+      { name: 'Артём', city: 'Омск', rating: 4, date: '2025-10-16', service: 'Пассажирские перевозки', text: 'Групповая поездка на фестиваль в Казахстан. Автобус комфортный, но немного задержались в пути из-за пробок на границе. Водитель молодец, предупредил заранее.' },
+      { name: 'Кристина', city: 'Томск', rating: 5, date: '2025-10-14', service: 'Почтовые отправления', text: 'EMS-отправление во Францию. Пришло за 7 дней, что очень быстро. Спасибо за помощь с оформлением. Международные почтовые сервисы — рекомендую!' },
+      { name: 'Виктор', city: 'Кемерово', rating: 5, date: '2025-10-12', service: 'Доставка грузов', text: 'Промышленное оборудование из Екатеринбурга в Новосибирск, затем в Казахстан. Всё доставили точно в срок, без повреждений. Профессионалы международных перевозок!' },
+      { name: 'Галина', city: 'Барнаул', rating: 5, date: '2025-10-10', service: 'Пассажирские перевозки', text: 'Поездка в Горный Алтай и далее в Монголию. Комфортабельный двухэтажный автобус, опытный водитель, красивые места. Международные туры — супер!' },
+      { name: 'Никита', city: 'Ижевск', rating: 4, date: '2025-10-08', service: 'Логистика и трекинг', text: 'Страхование груза из Европы оформили быстро. Был один момент с документами, но всё решили за пару часов. Спасибо, буду пользоваться международной логистикой ещё.' },
+      { name: 'Людмила', city: 'Ульяновск', rating: 5, date: '2025-10-06', service: 'Доставка грузов', text: 'Посылка в Австралию. Долетела за 11 дней, что для такого расстояния отлично. Трекинг точный, всё видно. Доставка по всему миру — реальность!' },
+      { name: 'Георгий', city: 'Ярославль', rating: 5, date: '2025-10-04', service: 'Почтовые отправления', text: 'Работаю с компанией по почтовым отправлениям в Китай. Всегда быстро и надёжно. Партнёрство с China Post даёт свои плоды. Международные отправления — отлично!' },
+      { name: 'Валерия', city: 'Тула', rating: 5, date: '2025-10-02', service: 'Пассажирские перевозки', text: 'Свадебная поездка для гостей в Финляндию на двухэтажном автобусе. Всё организовали на высшем уровне, даже украсили транспорт. Международный трансфер — спасибо огромное!' },
+      { name: 'Михаил', city: 'Владимир', rating: 4, date: '2025-09-30', service: 'Доставка грузов', text: 'Доставка стройматериалов из Турции в Россию. Всё пришло в срок, но упаковка была местами повреждена. Менеджеры оперативно решили вопрос. Международная доставка — рекомендую.' },
+      { name: 'Анастасия', city: 'Смоленск', rating: 5, date: '2025-09-28', service: 'Логистика и трекинг', text: 'Отслеживание международных грузов в реальном времени — это то, что нужно для бизнеса. Всё понятно и удобно. Рекомендую!' },
+      { name: 'Фёдор', city: 'Рязань', rating: 5, date: '2025-09-26', service: 'Пассажирские перевозки', text: 'Международный рейс Рязань — Минск. Автобус чистый, водитель внимательный. Пересечение границы прошло быстро. Спасибо за комфортную поездку!' },
+      { name: 'Инна', city: 'Тверь', rating: 5, date: '2025-09-24', service: 'Почтовые отправления', text: 'Отправляла письма в Великобританию через Royal Mail. Всё дошло в целости, сроки соблюдены. Удобно, что компания работает с почтовиками напрямую по всему миру.' },
+      { name: 'Олег', city: 'Липецк', rating: 4, date: '2025-09-22', service: 'Доставка грузов', text: 'Перевозка личных вещей в Испанию. Всё доставили, но немного задержались на таможне. В целом международная доставка работает нормально.' },
+      { name: 'Вера', city: 'Курск', rating: 5, date: '2025-09-20', service: 'Пассажирские перевозки', text: 'Экскурсионная поездка в Санкт-Петербург, а затем в Хельсинки. Организация на высшем уровне, гид отличный. Международный тур — спасибо за впечатления!' },
+      { name: 'Иван', city: 'Белгород', rating: 5, date: '2025-09-18', service: 'Логистика и трекинг', text: 'Заказывал складские услуги для груза из Европы на неделю. Всё чётко, персонал вежливый. Груз хранился в идеальных условиях. Международная логистика — на 5.' },
+      { name: 'Дарья', city: 'Ставрополь', rating: 5, date: '2025-09-16', service: 'Доставка грузов', text: 'Срочная доставка запчастей в Германию за 3 дня! Очень выручили. Менеджер на связи 24/7. Международная экспресс-доставка — рекомендую.' },
+      { name: 'Николай', city: 'Архангельск', rating: 4, date: '2025-09-14', service: 'Почтовые отправления', text: 'Отправление в Канаду. Дошло за 12 дней, что нормально. Сотрудники помогли правильно заполнить декларацию. Международные почтовые отправления — работают.' },
+      { name: 'Жанна', city: 'Мурманск', rating: 5, date: '2025-09-12', service: 'Пассажирские перевозки', text: 'Поездка в Финляндию (Рованиеми). Комфортабельный автобус, вежливый водитель, всё вовремя. Международная поездка — очень довольна!' },
+      { name: 'Степан', city: 'Псков', rating: 5, date: '2025-09-10', service: 'Доставка грузов', text: 'Отправил мебель в Ригу (Латвия). Доставили за 2 дня, собрали на месте. Сервис превзошёл ожидания. Международная доставка — супер!' },
+      { name: 'Алла', city: 'Великий Новгород', rating: 5, date: '2025-09-08', service: 'Логистика и трекинг', text: 'Помогли с таможенным оформлением груза из ЕС в Россию. Всё быстро и прозрачно. Спасибо команде за международную логистику!' },
+      { name: 'Борис', city: 'Петрозаводск', rating: 4, date: '2025-09-06', service: 'Почтовые отправления', text: 'Посылка в Швецию через партнёра. Всё дошло, но упаковка была слегка помята. Содержимое целое. В целом международная почта работает хорошо.' },
+      { name: 'Василиса', city: 'Вологда', rating: 5, date: '2025-09-04', service: 'Пассажирские перевозки', text: 'Индивидуальный трансфер для большой семьи в Эстонию (Таллин). Салон комфортный, водитель аккуратный. Спасибо за заботу в международной поездке!' },
+      { name: 'Геннадий', city: 'Череповец', rating: 5, date: '2025-09-02', service: 'Доставка грузов', text: 'Регулярные отправки товаров в Казахстан и Беларусь. Всегда в срок, без нареканий. Международная логистика — отличная!' },
+      { name: 'Зоя', city: 'Кострома', rating: 5, date: '2025-08-31', service: 'Пассажирские перевозки', text: 'Поездка на конференцию в Москву, затем в Минск. Автобус подан вовремя, всё чисто. Водитель помог с багажом. Международный рейс — рекомендую.' },
+      { name: 'Леонид', city: 'Иваново', rating: 4, date: '2025-08-29', service: 'Логистика и трекинг', text: 'Трекинг международного груза работал хорошо, но иногда данные обновлялись с задержкой. В остальном всё отлично. Буду обращаться ещё.' },
+      { name: 'Маргарита', city: 'Орёл', rating: 5, date: '2025-08-27', service: 'Почтовые отправления', text: 'Отправила документы в Италию. Всё пришло за 8 дней. Сотрудничество с почтовыми компаниями мира реально ускоряет процесс. Спасибо!' },
+      { name: 'Пётр', city: 'Тамбов', rating: 5, date: '2025-08-25', service: 'Доставка грузов', text: 'Небольшой груз в Норвегию. Доставили точно в срок, цена адекватная. Международная доставка — буду обращаться ещё.' },
+      { name: 'Регина', city: 'Пенза', rating: 5, date: '2025-08-23', service: 'Пассажирские перевозки', text: 'Детская экскурсия в Москву, а затем в Санкт-Петербург. Организация отличная, водитель внимательный, дети в восторге. Спасибо за поездку!' },
+      { name: 'Семён', city: 'Саратов', rating: 4, date: '2025-08-21', service: 'Логистика и трекинг', text: 'Страхование международного груза оформили быстро, но сама доставка заняла на день больше. В целом доволен.' },
+      { name: 'Ульяна', city: 'Астрахань', rating: 5, date: '2025-08-19', service: 'Доставка грузов', text: 'Отправка икры в Москву, а затем в ОАЭ. Упаковали в термобокс, доставили свежей. Международная доставка — очень довольна!' },
+      { name: 'Тимур', city: 'Махачкала', rating: 5, date: '2025-08-17', service: 'Почтовые отправления', text: 'Через партнёра DHL отправил посылку в ОАЭ. Всё быстро, надёжно. Спасибо за помощь в международной отправке!' },
+      { name: 'Эльвира', city: 'Нальчик', rating: 5, date: '2025-08-15', service: 'Пассажирские перевозки', text: 'Поездка в Грузию (Тбилиси, Батуми). Автобус комфортный, водитель знает маршрут. Пересечение границы прошло гладко. Международный тур — рекомендую.' },
+      { name: 'Руслан', city: 'Владикавказ', rating: 4, date: '2025-08-13', service: 'Доставка грузов', text: 'Груз из Армении в Россию. Всё пришло, но была небольшая задержка на таможне. Поддержка помогла ускорить. Международная доставка — работает.' },
+      { name: 'Карина', city: 'Черкесск', rating: 5, date: '2025-08-11', service: 'Логистика и трекинг', text: 'Пользовалась складом временного хранения для груза из Турции. Всё организовано чётко, доступ к грузу по запросу. Международная логистика — отлично.' },
+      { name: 'Давид', city: 'Майкоп', rating: 5, date: '2025-08-09', service: 'Почтовые отправления', text: 'Отправлял бандероль в Израиль. Дошла за 10 дней. Всё в целости, упаковка надёжная. Международные почтовые отправления — рекомендую.' },
+      { name: 'Лиана', city: 'Краснодар', rating: 5, date: '2025-08-07', service: 'Пассажирские перевозки', text: 'Свадебный трансфер в Абхазию. Водитель приехал заранее, машина украшена. Очень красиво и торжественно! Спасибо за международную поездку.' },
+      { name: 'Станислав', city: 'Сочи', rating: 4, date: '2025-08-05', service: 'Доставка грузов', text: 'Отправка груза в Турцию. Всё пришло в срок, но упаковка была недостаточно прочной. Менеджер учёл замечание. Международная доставка — нормально.' },
+      { name: 'Ирина', city: 'Ростов-на-Дону', rating: 5, date: '2025-08-03', service: 'Логистика и трекинг', text: 'Комплексная логистика для маркетплейса: поставки из Китая и Турции. Всё работает отлично, грузы не теряются, трекинг точный. Рекомендую!' },
+      { name: 'Вадим', city: 'Волгоград', rating: 5, date: '2025-08-01', service: 'Почтовые отправления', text: 'Отправка ценных документов в Германию. Всё доставлено за 4 дня, страхование сработало бы при необходимости. Международная почта — очень надёжно.' },
+      { name: 'Оксана', city: 'Астрахань', rating: 5, date: '2025-07-30', service: 'Пассажирские перевозки', text: 'Поездка на море для группы в Абхазию. Автобус с кондиционером, всё комфортно. Водитель профессионал. Спасибо за международный рейс!' },
+      { name: 'Тарас', city: 'Краснодар', rating: 4, date: '2025-07-28', service: 'Доставка грузов', text: 'Доставка оборудования в Казахстан. Всё в порядке, но немного затянулось оформление документов. В целом международная доставка хорошая.' },
+      { name: 'Эмма', city: 'Москва', rating: 5, date: '2025-07-26', service: 'Логистика и трекинг', text: 'Заказывала экспресс-доставку в Лондон. Пришло за 2 дня, как и обещали. Отслеживание по GPS — удобно. Международная доставка — супер!' },
+      { name: 'Ярослав', city: 'Санкт-Петербург', rating: 5, date: '2025-07-24', service: 'Почтовые отправления', text: 'Почтовое отправление в США через UPS. Всё быстро и без проблем. Партнёрство с почтовиками мира — реальное преимущество компании.' },
+      { name: 'Агата', city: 'Казань', rating: 5, date: '2025-07-22', service: 'Пассажирские перевозки', text: 'Корпоративная поездка на природу в Карелию, а затем в Финляндию. Организация на высоте, водитель пунктуальный. Спасибо за комфорт!' },
+      { name: 'Матвей', city: 'Екатеринбург', rating: 4, date: '2025-07-20', service: 'Доставка грузов', text: 'Отправка груза в Японию. Всё пришло, но трекинг иногда запаздывал. В остальном международная доставка — отлично.' },
+      { name: 'Вероника', city: 'Новосибирск', rating: 5, date: '2025-07-18', service: 'Логистика и трекинг', text: 'Помогли с оформлением всех документов для экспорта в Китай. Быстро и профессионально. Международная логистика — буду обращаться ещё.' },
+      { name: 'Эдуард', city: 'Омск', rating: 5, date: '2025-07-16', service: 'Почтовые отправления', text: 'Отправка посылки в Китай. Дошла за 7 дней, что очень быстро. Спасибо менеджеру за оперативность. Международные отправления — рекомендую.' },
+      { name: 'Ксения', city: 'Томск', rating: 5, date: '2025-07-14', service: 'Пассажирские перевозки', text: 'Трансфер из аэропорта в город, а затем международный рейс в Казахстан. Машина комфортная, водитель вежливый. Всё понравилось.' },
+      { name: 'Арсений', city: 'Кемерово', rating: 5, date: '2025-07-12', service: 'Доставка грузов', text: 'Сборный груз в Германию. Всё упаковано отлично, доставлено в срок. Международная доставка — рекомендую.' },
+      { name: 'Нелли', city: 'Барнаул', rating: 4, date: '2025-07-10', service: 'Логистика и трекинг', text: 'Услуга трекинга международного груза удобная, но хотелось бы больше уведомлений. В целом всё работает.' },
+      { name: 'Глеб', city: 'Ижевск', rating: 5, date: '2025-07-08', service: 'Почтовые отправления', text: 'Отправление в Испанию. Всё пришло в целости, сроки соблюдены. Компания работает с лучшими почтовыми операторами мира — это чувствуется.' },
+      { name: 'Майя', city: 'Ульяновск', rating: 5, date: '2025-07-06', service: 'Пассажирские перевозки', text: 'Экскурсия в Йошкар-Олу, а затем в Казань. Организация отличная, автобус удобный. Дети в восторге. Спасибо за поездку!' },
+      { name: 'Родион', city: 'Ярославль', rating: 5, date: '2025-07-04', service: 'Доставка грузов', text: 'Регулярные доставки в Беларусь и Казахстан. Всегда в срок, менеджеры на связи. Надёжный партнёр по международным перевозкам.' },
+      { name: 'Снежана', city: 'Тула', rating: 5, date: '2025-07-02', service: 'Логистика и трекинг', text: 'Страхование и таможня для груза из Европы — всё сделали за нас. Очень удобно, не пришлось ни о чём беспокоиться. Международная логистика — на 5!' },
+      { name: 'Валентин', city: 'Калуга', rating: 5, date: '2025-06-30', service: 'Пассажирские перевозки', text: 'Международный рейс Калуга — Минск — Варшава. Автобус новый, водитель опытный. Границу прошли быстро. Рекомендую для поездок по Европе.' },
+      { name: 'Алиса', city: 'Брянск', rating: 5, date: '2025-06-28', service: 'Доставка грузов', text: 'Отправляла посылку в Германию через DHL. Всё быстро и надёжно, трекинг точный. Международная доставка — спасибо!' },
+      { name: 'Григорий', city: 'Курган', rating: 4, date: '2025-06-26', service: 'Почтовые отправления', text: 'Бандероль в Польшу. Дошла за 9 дней. Немного задержалась на сортировке, но всё в порядке. Международная почта работает.' },
+      { name: 'Лариса', city: 'Оренбург', rating: 5, date: '2025-06-24', service: 'Пассажирские перевозки', text: 'Групповая поездка в Казахстан (Актобе). Автобус комфортный, водитель внимательный. Всё организовано чётко. Международный тур — рекомендую!' },
+      { name: 'Эльдар', city: 'Магнитогорск', rating: 5, date: '2025-06-22', service: 'Доставка грузов', text: 'Доставка металлопроката из России в Узбекистан. Всё в срок, документы в порядке. Международная логистика — на высоте!' },
+      { name: 'Инга', city: 'Сургут', rating: 5, date: '2025-06-20', service: 'Логистика и трекинг', text: 'Отслеживание международного груза из Китая — всё понятно и удобно. Менеджеры оперативно отвечают. Спасибо!' },
+      { name: 'Ростислав', city: 'Нижневартовск', rating: 5, date: '2025-06-18', service: 'Почтовые отправления', text: 'Отправка документов в Великобританию через Royal Mail. Всё дошло за 5 дней. Международные почтовые услуги — отлично!' }
+    ];
+
+    // ================== ЛОГИКА ==================
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const showMoreBtn = document.getElementById('showMoreBtn');
+    const totalReviewsSpan = document.getElementById('totalReviews');
+
+    let visibleCount = 12;
+    let reviewsData = [...allReviews];
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        stars += i <= rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+      }
+      return stars;
+    }
+
+    function getInitials(name) {
+      return name.trim().charAt(0).toUpperCase();
+    }
+
+    function renderReviews() {
+      const toShow = reviewsData.slice(0, visibleCount);
+      reviewsGrid.innerHTML = toShow.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">${getInitials(r.name)}</div>
+            <div class="review-author-info">
+              <div class="review-author">${r.name}</div>
+              <div class="review-city">${r.city || '—'}</div>
+            </div>
+            <div class="review-date">${formatDate(r.date)}</div>
+          </div>
+          <div class="review-stars">${renderStars(r.rating)}</div>
+          <span class="review-service-badge">${r.service || 'Перевозки'}</span>
+          <div class="review-text">${r.text}</div>
+        </div>
+      `).join('');
+
+      totalReviewsSpan.textContent = reviewsData.length;
+
+      if (visibleCount >= reviewsData.length) {
+        showMoreBtn.style.display = 'none';
+      } else {
+        showMoreBtn.style.display = 'inline-flex';
+      }
+    }
+
+    showMoreBtn.addEventListener('click', () => {
+      visibleCount += 12;
+      renderReviews();
+    });
+
+    // ================== ADD REVIEW ==================
+    const reviewForm = document.getElementById('reviewForm');
+    const successBox = document.getElementById('reviewSuccess');
+
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('rvName').value.trim();
+      const city = document.getElementById('rvCity').value.trim() || '—';
+      const rating = parseInt(document.getElementById('rvRating').value, 10);
+      const service = document.getElementById('rvService').value;
+      const text = document.getElementById('rvText').value.trim();
+
+      if (!name || !text) return;
+
+      const newReview = {
+        name, city, rating,
+        date: new Date().toISOString().slice(0, 10),
+        service, text
+      };
+
+      reviewsData.unshift(newReview);
+      if (visibleCount < reviewsData.length) visibleCount = Math.min(visibleCount + 1, reviewsData.length);
+
+      renderReviews();
+      reviewForm.reset();
+      successBox.classList.add('show');
+      setTimeout(() => successBox.classList.remove('show'), 5000);
+      reviewsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // ================== SCROLL REVEAL ==================
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100; // насколько элемент должен быть виден
+
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", reveal);
+    // Вызываем при загрузке, чтобы показать элементы, которые уже в зоне видимости
+    window.addEventListener("load", reveal);
+    reveal(); // На случай если скрипт загрузится позже
+
+    // Инициализация отзывов
+    renderReviews();
+  </script>
+</body>
+</html>
