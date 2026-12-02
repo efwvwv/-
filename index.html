@@ -3,26 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ГлобТранс — пассажиры и грузы по всему миру</title>
+    <title>ГлобалТранс — пассажиры и грузы по всему миру</title>
+    <meta name="description" content="Международные пассажирские перевозки и доставка грузов в любую точку мира. Комфортные поездки на двухэтажных автобусах и надёжная доставка багажа.">
+    <meta name="theme-color" content="#0a0f1c">
 
-<meta property="og:title" content="ГлобТранс — пассажиры и грузы по всему миру" />
-<meta property="og:description" content="Комфортные поездки и надежная доставка багажа" />
-<meta property="og:image" content="https://github.io" />
-<meta property="og:url" content="https://github.io" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
+    <!-- Превью ссылки (Telegram, WhatsApp, VK, соцсети) -->
+    <link rel="canonical" href="https://efwvwv.github.io/-/">
+    <meta property="og:url" content="https://efwvwv.github.io/-/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ГлобалТранс">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="ГлобалТранс — пассажиры и грузы по всему миру">
+    <meta property="og:description" content="Комфортные поездки и надёжная доставка багажа в любую точку мира.">
+    <meta property="og:image" content="https://efwvwv.github.io/-/preview.jpg.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Современный двухэтажный автобус ГлобалТранс">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ГлобалТранс — пассажиры и грузы по всему миру">
+    <meta name="twitter:description" content="Комфортные поездки и надёжная доставка багажа в любую точку мира.">
+    <meta name="twitter:image" content="https://efwvwv.github.io/-/preview.jpg.jpg">
+    <meta name="twitter:image:alt" content="Современный двухэтажный автобус ГлобалТранс">
 
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 
-
-
-
-
-
-
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -44,6 +53,9 @@
       --shadow-lg: 0 28px 60px -16px rgba(15,23,42,0.22);
       --gradient: linear-gradient(135deg,#3b82f6 0%,#38bdf8 100%);
     }
+
+    .ic { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.fill { fill: currentColor; stroke-width: 1; }
 
     html { scroll-behavior: smooth; }
     body {
@@ -99,7 +111,7 @@
       box-shadow: 0 8px 20px -8px rgba(34,158,217,0.7);
     }
     .btn-tg:hover { background: #1b86ba; transform: translateY(-2px); box-shadow: 0 14px 26px -10px rgba(34,158,217,0.85); }
-    .btn-tg i { font-size: 1.05rem; }
+    .btn-tg .ic { font-size: 1.05rem; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -131,10 +143,9 @@
       padding: 60px 0 0;
     }
 
-    /* Объёмный автобус на фоне - сдвинут вправо */
     .hero-bus-bg {
       position: absolute;
-      right: -12%; /* Сдвиг вправо */
+      right: -12%;
       bottom: -5%;
       width: 85%;
       max-width: 1400px;
@@ -148,7 +159,6 @@
       transition: transform 0.5s ease-out;
     }
 
-    /* Тонкая сетка */
     .hero::before {
       content: ''; position: absolute; inset: 0; z-index: 0;
       background-image:
@@ -186,10 +196,9 @@
       transition: background 0.3s ease, border-color 0.3s ease;
     }
     .badge:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
-    .badge i { color: var(--accent); }
+    .badge .ic { color: var(--accent); }
     .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 
-    /* Плашка */
     .hero-note {
       display: inline-flex; align-items: center; gap: 10px;
       margin-top: 48px;
@@ -202,7 +211,7 @@
       transition: background 0.3s ease, border-color 0.3s ease;
     }
     .hero-note:hover { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.3); }
-    .hero-note i { color: var(--accent); }
+    .hero-note .ic { color: var(--accent); }
 
     /* ============ SECTIONS ============ */
     section { padding: 100px 0; position: relative; }
@@ -274,9 +283,9 @@
       box-shadow: var(--shadow-sm);
       transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
-    .partner-item i { color: var(--primary); font-size: 1.5rem; transition: transform 0.3s ease; }
+    .partner-item .ic { color: var(--primary); font-size: 1.5rem; transition: transform 0.3s ease; }
     .partner-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: #bfdbfe; }
-    .partner-item:hover i { transform: scale(1.15); }
+    .partner-item:hover .ic { transform: scale(1.15); }
 
     /* ============ STATS ============ */
     .stats {
@@ -338,18 +347,19 @@
       box-shadow: 0 10px 20px -8px rgba(59,130,246,0.6); flex-shrink: 0;
     }
     .review-author-info { flex-grow: 1; min-width: 0; }
-    .review-author { font-weight: 800; color: var(--text); line-height: 1.25; font-size: 1rem; }
-    .review-city { font-size: 0.83rem; color: var(--text-muted); }
+    .review-author { font-weight: 800; color: var(--text); line-height: 1.25; font-size: 1rem; overflow-wrap: anywhere; }
+    .review-city { font-size: 0.83rem; color: var(--text-muted); overflow-wrap: anywhere; }
     .review-date { font-size: 0.78rem; color: #94a3b8; white-space: nowrap; }
     .review-stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 12px; }
-    .review-stars .far { color: #e2e8f0; }
+    .review-stars .ic { width: 0.95rem; height: 0.95rem; margin-right: 2px; }
+    .review-stars .off { color: #e2e8f0; }
     .review-service-badge {
       display: inline-block; align-self: flex-start;
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3px;
       background: #eff6ff; color: var(--primary);
       padding: 4px 14px; border-radius: 30px; margin-bottom: 14px;
     }
-    .review-text { color: #475569; font-size: 0.95rem; flex-grow: 1; }
+    .review-text { color: #475569; font-size: 0.95rem; flex-grow: 1; overflow-wrap: anywhere; }
 
     .reviews-more-wrap { text-align: center; margin-top: 48px; }
 
@@ -383,6 +393,7 @@
       margin-bottom: 24px; font-weight: 600;
     }
     .form-success.show { display: block; animation: slideDown 0.4s ease; }
+    .form-success.error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-10px); }
@@ -409,7 +420,7 @@
     .footer-brand p { font-size: 0.96rem; max-width: 320px; color: #94a3b8; }
     .footer-col h4 { color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; }
     .footer-col p { margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-size: 0.96rem; }
-    .footer-col i { color: var(--accent); width: 20px; }
+    .footer-col .ic { color: var(--accent); width: 20px; height: 20px; }
     .footer-col a { color: #cbd5e1; text-decoration: none; transition: color .2s; }
     .footer-col a:hover { color: #fff; }
     .copyright {
@@ -463,15 +474,37 @@
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+</svg>
 
   <!-- HEADER -->
   <header>
     <div class="container header-inner">
       <a href="#" class="logo">
-        <div class="logo-mark"><i class="fas fa-globe"></i></div>
+        <div class="logo-mark"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
         <span>ГлобалТранс</span>
       </a>
       <nav>
@@ -482,7 +515,7 @@
           <li><a href="#reviews">Отзывы</a></li>
           <li>
             <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
-              <i class="fab fa-telegram-plane"></i> Менеджер
+              <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Менеджер
             </a>
           </li>
         </ul>
@@ -493,32 +526,32 @@
   <!-- HERO с объёмным автобусом -->
   <section class="hero">
 
-    <!-- Фото современного двухэтажного автобуса на фоне -->
     <img 
       class="hero-bus-bg" 
       src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=2000&q=80" 
       alt="Современный двухэтажный автобус" 
       loading="eager" 
       referrerpolicy="no-referrer"
+      onerror="this.style.display='none'"
     >
 
     <div class="container hero-content">
       <div class="hero-text reveal">
         <div class="hero-badges">
-          <span class="badge"><i class="fas fa-check-circle"></i> 150+ стран</span>
-          <span class="badge"><i class="fas fa-star"></i> 4.8 / 5 — 80+ отзывов</span>
-          <span class="badge"><i class="fas fa-shield-alt"></i> Страхование грузов</span>
+          <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 150+ стран</span>
+          <span class="badge"><svg class="ic fill" aria-hidden="true"><use href="#i-star"/></svg> <span id="heroAvg">4.8</span> / 5 — <span id="heroCount">80</span> отзывов</span>
+          <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Страхование грузов</span>
         </div>
         <h1 class="reveal reveal-delay-1">Пассажиры и грузы <br><span class="grad">по всему миру</span></h1>
         <p class="reveal reveal-delay-2">Международные пассажирские перевозки и доставка грузов в любую точку планеты. Работаем с ведущими почтовыми операторами мира.</p>
         <div class="hero-buttons reveal reveal-delay-3">
           <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg" style="padding:16px 32px; font-size:1.05rem; border-radius:50px;">
-            <i class="fab fa-telegram-plane"></i> Написать менеджеру
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Написать менеджеру
           </a>
           <a href="#services" class="btn btn-ghost" style="padding:16px 32px; font-size:1.05rem; border-radius:50px;">Услуги</a>
         </div>
         <div class="hero-note reveal reveal-delay-3">
-          <i class="fas fa-bus"></i> Новые двухэтажные автобусы для дальних рейсов
+          <svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg> Новые двухэтажные автобусы для дальних рейсов
         </div>
       </div>
     </div>
@@ -534,35 +567,35 @@
       </div>
       <div class="services-grid">
         <div class="service-card reveal">
-          <div class="service-icon"><i class="fas fa-user-friends"></i></div>
+          <div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
           <h3>Пассажирские перевозки</h3>
           <p>Междугородные и международные рейсы на комфортабельных двухэтажных автобусах и микроавтобусах. Индивидуальные и групповые поездки.</p>
           <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
-            <i class="fab fa-telegram-plane"></i> Обсудить поездку
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Обсудить поездку
           </a>
         </div>
         <div class="service-card reveal reveal-delay-1">
-          <div class="service-icon"><i class="fas fa-box"></i></div>
+          <div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div>
           <h3>Доставка грузов</h3>
           <p>Экспресс-доставка посылок, сборных грузов и негабаритных отправлений. Авиа, авто и мультимодальные перевозки.</p>
           <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
-            <i class="fab fa-telegram-plane"></i> Рассчитать доставку
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Рассчитать доставку
           </a>
         </div>
         <div class="service-card reveal reveal-delay-2">
-          <div class="service-icon"><i class="fas fa-shipping-fast"></i></div>
+          <div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></div>
           <h3>Логистика и трекинг</h3>
           <p>Отслеживание на каждом этапе, страхование грузов, таможенное оформление и складские услуги.</p>
           <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
-            <i class="fab fa-telegram-plane"></i> Задать вопрос
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Задать вопрос
           </a>
         </div>
         <div class="service-card reveal reveal-delay-3">
-          <div class="service-icon"><i class="fas fa-mail-bulk"></i></div>
+          <div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></div>
           <h3>Почтовые отправления</h3>
           <p>Совместные проекты с мировыми почтовыми компаниями: письма, бандероли, международные EMS-отправления.</p>
           <a href="https://t.me/alex_777_o" target="_blank" rel="noopener" class="btn-tg">
-            <i class="fab fa-telegram-plane"></i> Связаться
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Связаться
           </a>
         </div>
       </div>
@@ -578,14 +611,14 @@
         <p class="section-sub">Партнёрство с ведущими почтовыми операторами позволяет предлагать выгодные тарифы и быстрое прохождение отправлений через национальные почтовые сети.</p>
       </div>
       <div class="partner-logos reveal">
-        <div class="partner-item"><i class="fas fa-envelope"></i> DHL Express</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> FedEx</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> UPS</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> China Post</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> Deutsche Post</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> La Poste</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> Japan Post</div>
-        <div class="partner-item"><i class="fas fa-envelope"></i> Royal Mail</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> DHL Express</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> FedEx</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> UPS</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> China Post</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Deutsche Post</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> La Poste</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Japan Post</div>
+        <div class="partner-item"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Royal Mail</div>
       </div>
     </div>
   </section>
@@ -630,21 +663,21 @@
 
       <div class="reviews-toolbar reveal">
         <div class="reviews-count">Всего отзывов: <span id="totalReviews">80</span></div>
-        <div class="avg-rating"><i class="fas fa-star"></i> Средняя оценка: 4.8 / 5</div>
+        <div class="avg-rating"><svg class="ic fill" aria-hidden="true"><use href="#i-star"/></svg> Средняя оценка: <span id="avgRating">4.8</span> / 5</div>
       </div>
 
       <div class="reviews-grid" id="reviewsGrid"></div>
 
       <div class="reviews-more-wrap reveal">
-        <button class="btn btn-ghost" id="showMoreBtn" style="color:var(--primary); border-color:var(--primary);">Показать ещё отзывы</button>
+        <button type="button" class="btn btn-ghost" id="showMoreBtn" style="color:var(--primary); border-color:var(--primary);">Показать ещё отзывы</button>
       </div>
 
       <!-- ADD REVIEW -->
       <div class="add-review-block reveal">
-        <h3><i class="fas fa-pen-alt" style="color:var(--primary); margin-right:8px;"></i> Оставить отзыв</h3>
+        <h3><svg class="ic" style="color:var(--primary); margin-right:8px;" aria-hidden="true"><use href="#i-pen"/></svg> Оставить отзыв</h3>
         <p class="form-hint">Поделитесь впечатлениями о сотрудничестве с «ГлобалТранс». Ваш отзыв появится сразу после отправки.</p>
 
-        <div class="form-success" id="reviewSuccess">Спасибо! Ваш отзыв успешно добавлен.</div>
+        <div class="form-success" id="reviewSuccess" role="status" aria-live="polite"></div>
 
         <form id="reviewForm">
           <div class="form-row">
@@ -686,7 +719,7 @@
           </div>
 
           <button type="submit" class="btn" style="width:100%; padding:18px; font-size:1.05rem;">
-            <i class="fas fa-paper-plane"></i> Отправить отзыв
+            <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Отправить отзыв
           </button>
         </form>
       </div>
@@ -699,25 +732,25 @@
       <div class="footer-inner">
         <div class="footer-brand reveal">
           <a href="#" class="logo">
-            <div class="logo-mark"><i class="fas fa-globe"></i></div>
+            <div class="logo-mark"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
             <span>ГлобалТранс</span>
           </a>
           <p>Международные пассажирские перевозки и доставка грузов в любую точку мира.</p>
         </div>
         <div class="footer-col reveal reveal-delay-1">
           <h4>Контакты</h4>
-          <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Транспортная, 12</p>
-          <p><i class="fas fa-envelope"></i> info@globaltrans.world</p>
+          <p><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Москва, ул. Транспортная, 12</p>
+          <p><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> info@globaltrans.world</p>
         </div>
         <div class="footer-col reveal reveal-delay-2">
           <h4>Связаться</h4>
-          <p><i class="fab fa-telegram-plane"></i> <a href="https://t.me/alex_777_o" target="_blank" rel="noopener">@alex_777_o (менеджер)</a></p>
-          <p><i class="fab fa-whatsapp"></i> WhatsApp</p>
-          <p><i class="fas fa-clock"></i> Круглосуточно 24/7</p>
+          <p><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> <a href="https://t.me/alex_777_o" target="_blank" rel="noopener">@alex_777_o (менеджер)</a></p>
+          <p><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</p>
+          <p><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Круглосуточно 24/7</p>
         </div>
       </div>
       <div class="copyright">
-        © 2025 ГлобалТранс — международные пассажирские и грузовые перевозки. Все права защищены.
+        © <span id="year">2025</span> ГлобалТранс — международные пассажирские и грузовые перевозки. Все права защищены.
       </div>
     </div>
   </footer>
@@ -810,67 +843,133 @@
     ];
 
     // ================== ЛОГИКА ==================
+    const STORAGE_KEY = 'globaltrans_user_reviews_v1';
+    const PAGE_SIZE = 12;
+    const MIN_TEXT = 10;
+    const COOLDOWN_MS = 20000;
+
     const reviewsGrid = document.getElementById('reviewsGrid');
     const showMoreBtn = document.getElementById('showMoreBtn');
     const totalReviewsSpan = document.getElementById('totalReviews');
+    const avgRatingSpan = document.getElementById('avgRating');
+    const heroAvgSpan = document.getElementById('heroAvg');
+    const heroCountSpan = document.getElementById('heroCount');
 
-    let visibleCount = 12;
-    let reviewsData = [...allReviews];
+    // Экранирование пользовательского текста (защита от XSS)
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function isValidReview(r) {
+      return r && typeof r === 'object' &&
+        typeof r.name === 'string' && r.name.trim() !== '' &&
+        typeof r.text === 'string' && r.text.trim() !== '' &&
+        Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5 &&
+        typeof r.date === 'string';
+    }
+
+    // Отзывы, добавленные посетителем, хранятся только в его браузере
+    function loadUserReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter(isValidReview) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUserReviews(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) { /* хранилище недоступно — отзыв останется до перезагрузки */ }
+    }
+
+    let userReviews = loadUserReviews();
+    let reviewsData = userReviews.concat(allReviews);
+    let visibleCount = PAGE_SIZE;
+    let lastSubmitAt = 0;
 
     function formatDate(iso) {
-      const d = new Date(iso);
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d.getTime())) return '';
       return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     function renderStars(rating) {
       let stars = '';
       for (let i = 1; i <= 5; i++) {
-        stars += i <= rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+        stars += '<svg class="ic fill' + (i <= rating ? '' : ' off') + '" aria-hidden="true"><use href="#i-star"/></svg>';
       }
       return stars;
     }
 
     function getInitials(name) {
-      return name.trim().charAt(0).toUpperCase();
+      return esc(Array.from(name.trim())[0] || '?').toUpperCase();
+    }
+
+    function updateStats() {
+      const count = reviewsData.length;
+      const avg = count ? reviewsData.reduce(function (s, r) { return s + r.rating; }, 0) / count : 0;
+      const avgText = avg.toFixed(1);
+      totalReviewsSpan.textContent = count;
+      avgRatingSpan.textContent = avgText;
+      heroAvgSpan.textContent = avgText;
+      heroCountSpan.textContent = count;
     }
 
     function renderReviews() {
       const toShow = reviewsData.slice(0, visibleCount);
-      reviewsGrid.innerHTML = toShow.map(r => `
+      reviewsGrid.innerHTML = toShow.map(function (r) {
+        const city = r.city && r.city !== '—' ? r.city : '—';
+        return `
         <div class="review-card">
           <div class="review-header">
             <div class="review-avatar">${getInitials(r.name)}</div>
             <div class="review-author-info">
-              <div class="review-author">${r.name}</div>
-              <div class="review-city">${r.city || '—'}</div>
+              <div class="review-author">${esc(r.name)}</div>
+              <div class="review-city">${esc(city)}</div>
             </div>
-            <div class="review-date">${formatDate(r.date)}</div>
+            <div class="review-date">${esc(formatDate(r.date))}</div>
           </div>
-          <div class="review-stars">${renderStars(r.rating)}</div>
-          <span class="review-service-badge">${r.service || 'Перевозки'}</span>
-          <div class="review-text">${r.text}</div>
-        </div>
-      `).join('');
+          <div class="review-stars" aria-label="Оценка: ${r.rating} из 5">${renderStars(r.rating)}</div>
+          <span class="review-service-badge">${esc(r.service || 'Перевозки')}</span>
+          <div class="review-text">${esc(r.text)}</div>
+        </div>`;
+      }).join('');
 
-      totalReviewsSpan.textContent = reviewsData.length;
-
-      if (visibleCount >= reviewsData.length) {
-        showMoreBtn.style.display = 'none';
-      } else {
-        showMoreBtn.style.display = 'inline-flex';
-      }
+      updateStats();
+      showMoreBtn.style.display = visibleCount >= reviewsData.length ? 'none' : 'inline-flex';
     }
 
-    showMoreBtn.addEventListener('click', () => {
-      visibleCount += 12;
+    showMoreBtn.addEventListener('click', function () {
+      visibleCount += PAGE_SIZE;
       renderReviews();
     });
 
     // ================== ADD REVIEW ==================
     const reviewForm = document.getElementById('reviewForm');
     const successBox = document.getElementById('reviewSuccess');
+    let messageTimer = null;
 
-    reviewForm.addEventListener('submit', (e) => {
+    function showMessage(text, isError) {
+      successBox.textContent = text;
+      successBox.classList.toggle('error', !!isError);
+      successBox.classList.add('show');
+      clearTimeout(messageTimer);
+      messageTimer = setTimeout(function () { successBox.classList.remove('show'); }, 5000);
+    }
+
+    function localDateISO() {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + day;
+    }
+
+    reviewForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       const name = document.getElementById('rvName').value.trim();
@@ -879,44 +978,61 @@
       const service = document.getElementById('rvService').value;
       const text = document.getElementById('rvText').value.trim();
 
-      if (!name || !text) return;
+      if (!name || !text) {
+        showMessage('Заполните имя и текст отзыва.', true);
+        return;
+      }
+      if (text.length < MIN_TEXT) {
+        showMessage('Отзыв слишком короткий: напишите хотя бы ' + MIN_TEXT + ' символов.', true);
+        return;
+      }
+      if (!(rating >= 1 && rating <= 5)) {
+        showMessage('Выберите оценку от 1 до 5.', true);
+        return;
+      }
+      if (Date.now() - lastSubmitAt < COOLDOWN_MS) {
+        showMessage('Подождите несколько секунд перед отправкой следующего отзыва.', true);
+        return;
+      }
+      lastSubmitAt = Date.now();
 
-      const newReview = {
-        name, city, rating,
-        date: new Date().toISOString().slice(0, 10),
-        service, text
-      };
+      const newReview = { name, city, rating, date: localDateISO(), service, text };
 
-      reviewsData.unshift(newReview);
+      userReviews.unshift(newReview);
+      saveUserReviews(userReviews);
+      reviewsData = userReviews.concat(allReviews);
       if (visibleCount < reviewsData.length) visibleCount = Math.min(visibleCount + 1, reviewsData.length);
 
       renderReviews();
       reviewForm.reset();
-      successBox.classList.add('show');
-      setTimeout(() => successBox.classList.remove('show'), 5000);
+      showMessage('Спасибо! Ваш отзыв успешно добавлен.', false);
       reviewsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // ================== SCROLL REVEAL ==================
-    function reveal() {
-      var reveals = document.querySelectorAll(".reveal");
-      for (var i = 0; i < reveals.length; i++) {
-        var windowHeight = window.innerHeight;
-        var elementTop = reveals[i].getBoundingClientRect().top;
-        var elementVisible = 100; // насколько элемент должен быть виден
+    // ================== SCROLL REVEAL (IntersectionObserver) ==================
+    (function initReveal() {
+      const items = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (elementTop < windowHeight - elementVisible) {
-          reveals[i].classList.add("active");
-        }
+      if (!('IntersectionObserver' in window) || reduceMotion) {
+        items.forEach(function (el) { el.classList.add('active'); });
+        return;
       }
-    }
 
-    window.addEventListener("scroll", reveal);
-    // Вызываем при загрузке, чтобы показать элементы, которые уже в зоне видимости
-    window.addEventListener("load", reveal);
-    reveal(); // На случай если скрипт загрузится позже
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
 
-    // Инициализация отзывов
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // ================== ИНИЦИАЛИЗАЦИЯ ==================
+    document.getElementById('year').textContent = new Date().getFullYear();
     renderReviews();
   </script>
 </body>
